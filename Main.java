@@ -1,6 +1,10 @@
+import org.w3c.dom.ls.LSOutput;
+
 public class Main{
     public static void main (String[] args){
         runTask1();
+        System.out.println();
+        runTask2();
     }
     public static void runTask1(){
         System.out.println("==========================================");
@@ -38,5 +42,33 @@ public class Main{
         // 4. Listenin son halini yazdirma
         System.out.println("\n--- Guncel Bilet Listesi (Toplam: " + ticketList.getSize() + ") ---");
         ticketList.printList();
+    }
+    public static void runTask2(){
+        System.out.println("==========================================");
+        System.out.println("TASK 2: SEAT WAITING QUEUE TEST");
+        System.out.println("==========================================");
+        SeatQueue seatQueue = new SeatQueue();
+        // gercekci ve birbirinden farkli zaman damgalari (long) uretmek icin taban zaman
+        long baseTime = System.currentTimeMillis();
+        // step1: kuyruga 8 adet koltuk talebi ekleme (enqueue)
+        seatQueue.enqueue(new SeatRequest(701, "Uptown Girls", baseTime + 1000));
+        seatQueue.enqueue(new SeatRequest(702, "Dune", baseTime + 2000));
+        seatQueue.enqueue(new SeatRequest(703, "Obsession", baseTime + 3000));
+        seatQueue.enqueue(new SeatRequest(704, "Inside Out", baseTime + 4000));
+        seatQueue.enqueue(new SeatRequest(705, "Interstellar", baseTime + 5000));
+        seatQueue.enqueue(new SeatRequest(706, "Demon Slayer", baseTime + 6000));
+        seatQueue.enqueue(new SeatRequest(707, "Dune", baseTime + 7000));
+        seatQueue.enqueue(new SeatRequest(708, "Jujutsu Kaisen", baseTime + 8000));
+        System.out.println("\n--- Baslabgic Bekleme Kuyrugu (Toplam: "+ seatQueue.size()+")---");
+        seatQueue.printQueue();
+        // step2: ilk 3 talebi sirasiyla isleme alma (dequeue)
+        System.out.println("\n--- Ilk 3 Talep Isleniyor (Dequeue - LIFO) ---");
+        for (int i = 1; i<=3; i++){
+            SeatRequest processed = seatQueue.dequeue();
+            System.out.println(i + ". islenen talep -> " + processed);
+        }
+        // step3: kalan kuyrugu ve guncel boyutu yazdirma
+        System.out.println("\n--- Kalan Bekleme Kuyrugu (Toplam: "+ seatQueue.size()+ ")---");
+        seatQueue.printQueue();
     }
 }
