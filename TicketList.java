@@ -85,4 +85,16 @@ public Ticket findTicket(int id){
     public int getSize(){
         return size;
     }
+    // listedeki butun biletleri siralamak icin standart bir Ticket dizisine aktarir
+    public Ticket[] toArray(){
+        Ticket[] array = new Ticket[size];
+        Node current = head;
+        int index = 0;
+        while (current != null){
+            array[index] = current.data;
+            index++;
+            current = current.next;
+        }
+        return array;
+    }
 }
