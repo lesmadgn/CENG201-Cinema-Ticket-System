@@ -5,6 +5,8 @@ public class Main{
         runTask1();
         System.out.println();
         runTask2();
+        System.out.println();
+        runTask3();
     }
     public static void runTask1(){
         System.out.println("==========================================");
@@ -70,5 +72,30 @@ public class Main{
         // step3: kalan kuyrugu ve guncel boyutu yazdirma
         System.out.println("\n--- Kalan Bekleme Kuyrugu (Toplam: "+ seatQueue.size()+ ")---");
         seatQueue.printQueue();
+    }
+    public static void runTask3(){
+        System.out.println("==========================================");
+        System.out.println("TASK 3: CANCELLED TICKET STACK TEST");
+        System.out.println("==========================================");
+        CancellationStack cancellationStack = new CancellationStack();
+        long baseTime = System.currentTimeMillis();
+        // step1: yigine 5 adet iptal kaydi ekleme (push)
+        cancellationStack.push(new CancellationRecord(601, "Hilal Yelekçi", baseTime+1000));
+        cancellationStack.push(new CancellationRecord(601, "Sueda Uluca", baseTime+1000));
+        cancellationStack.push(new CancellationRecord(601, "Miraç Fırat", baseTime+1000));
+        cancellationStack.push(new CancellationRecord(601, "Efe Şan", baseTime+1000));
+        cancellationStack.push(new CancellationRecord(601, "Lidya Pınar", baseTime+1000));
+        System.out.println("\n--- Baslangic Iptal Yigini ( En Guncel En Ustte) ---");
+        cancellationStack.printStack();
+        // en son iptal edilen kayda silmeden bakma (peek)
+        System.out.println("\nEn son iptal kaydi (peek) -> "+cancellationStack.peek());
+        // step2: En ustteki 2 iptal kaydini isleme alma / cikarma (pop - LIFO)
+        for ( int i = 1; i <= 2; i++){
+            CancellationRecord processed = cancellationStack.pop();
+            System.out.println(i + ". cikarilan kayit -> "+ processed);
+        }
+        // step3: Kalan yigini yazdirma
+        System.out.println("\n--- Kalan Iptal Yigini (Toplam: "+ cancellationStack.getSize()+ ")---");
+        cancellationStack.printStack();
     }
 }
