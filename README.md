@@ -1,18 +1,20 @@
-# CENG201-Cinema-Ticket-System
+# 🎬 CENG201 – Cinema Ticket System
 
 A Cinema Ticket and Seat Management System implemented from scratch in Java for **CENG 201 – Data Structures and Algorithms**, without using built-in Java collection classes.
 
-## Features
+## 📋 Project Architecture
 
-* **Ticket Reservation List (`Ticket`, `TicketList`):** Custom Singly Linked List to add, remove, search, and list active tickets.
-* **Seat Waiting Queue (`SeatRequest`, `SeatQueue`):** Custom FIFO Queue to handle waiting seat requests in arrival order.
-* **Cancelled Ticket Stack (`CancellationRecord`, `CancellationStack`):** Custom LIFO Stack to track and inspect recent cancellations (`push`, `pop`, `peek`).
-* **Integrated System (`CinemaSystem`):** Connects all three data structures and sorts active tickets by `showTime` using **Merge Sort** ($O(n \log n)$).
-* **Bonus Features (`Main`, `CinemaSystem`):** Interactive CLI menu after automated tests, movie-based ticket search, and a summary statistics dashboard.
+| Module | Classes | Data Structure / Algorithm | Key Operations | Time Complexity |
+| :--- | :--- | :--- | :--- | :---: |
+| **Task 1** | `Ticket`, `TicketList` | Singly Linked List | Add, remove, search, print tickets | `O(n)` *(search/delete)* |
+| **Task 2** | `SeatRequest`, `SeatQueue` | FIFO Queue | `enqueue`, `dequeue`, `peek` | `O(1)` |
+| **Task 3** | `CancellationRecord`, `CancellationStack` | LIFO Stack | `push`, `pop`, `peek` | `O(1)` |
+| **Task 4** | `CinemaSystem` | Integrated + Merge Sort | Sync all structures, sort by `showTime` | `O(n log n)` |
+| **Bonus** | `Main`, `CinemaSystem` | Interactive CLI | Live menu, movie search, dashboard | `O(n)` *(movie filter)* |
 
-## How to Run
+## ▶️ How to Run
 
-Open the project in IntelliJ IDEA and run `src/Main.java`, or compile via terminal:
+Open the project in IntelliJ IDEA and run `src/Main.java`, or run via terminal:
 
 ```bash
 cd src
@@ -20,7 +22,10 @@ javac *.java
 java Main
 ```
 
-## Author
+> Automated tests for **Tasks 1–4** run first, followed by an optional prompt (`E/H`) to launch the **Interactive Cinema Management Menu**.
 
-* **Esma Gül Doğan** (Student ID: `[Öğrenci Numaran]`)
-* CENG 201 – Data Structures and Algorithms
+## 👤 Author
+
+| Name | Student ID | Course |
+| :--- | :---: | :--- |
+| **Esma Gül Doğan** | `[Öğrenci Numaran]` | CENG 201 – Data Structures and Algorithms |
