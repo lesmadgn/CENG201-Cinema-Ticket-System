@@ -7,6 +7,8 @@ public class Main{
         runTask2();
         System.out.println();
         runTask3();
+        System.out.println();
+        runTask4();
     }
     public static void runTask1(){
         System.out.println("==========================================");
@@ -61,10 +63,10 @@ public class Main{
         seatQueue.enqueue(new SeatRequest(706, "Demon Slayer", baseTime + 6000));
         seatQueue.enqueue(new SeatRequest(707, "Dune", baseTime + 7000));
         seatQueue.enqueue(new SeatRequest(708, "Jujutsu Kaisen", baseTime + 8000));
-        System.out.println("\n--- Baslabgic Bekleme Kuyrugu (Toplam: "+ seatQueue.size()+")---");
+        System.out.println("\n--- Baslangic Bekleme Kuyrugu (Toplam: "+ seatQueue.size()+")---");
         seatQueue.printQueue();
         // step2: ilk 3 talebi sirasiyla isleme alma (dequeue)
-        System.out.println("\n--- Ilk 3 Talep Isleniyor (Dequeue - LIFO) ---");
+        System.out.println("\n--- Ilk 3 Talep Isleniyor (Dequeue - FIFO) ---");
         for (int i = 1; i<=3; i++){
             SeatRequest processed = seatQueue.dequeue();
             System.out.println(i + ". islenen talep -> " + processed);
@@ -81,10 +83,10 @@ public class Main{
         long baseTime = System.currentTimeMillis();
         // step1: yigine 5 adet iptal kaydi ekleme (push)
         cancellationStack.push(new CancellationRecord(601, "Hilal Yelekçi", baseTime+1000));
-        cancellationStack.push(new CancellationRecord(601, "Sueda Uluca", baseTime+1000));
-        cancellationStack.push(new CancellationRecord(601, "Miraç Fırat", baseTime+1000));
-        cancellationStack.push(new CancellationRecord(601, "Efe Şan", baseTime+1000));
-        cancellationStack.push(new CancellationRecord(601, "Lidya Pınar", baseTime+1000));
+        cancellationStack.push(new CancellationRecord(602, "Sueda Uluca", baseTime+2000));
+        cancellationStack.push(new CancellationRecord(603, "Miraç Fırat", baseTime+3000));
+        cancellationStack.push(new CancellationRecord(604, "Efe Şan", baseTime+4000));
+        cancellationStack.push(new CancellationRecord(605, "Lidya Pınar", baseTime+5000));
         System.out.println("\n--- Baslangic Iptal Yigini ( En Guncel En Ustte) ---");
         cancellationStack.printStack();
         // en son iptal edilen kayda silmeden bakma (peek)
@@ -97,5 +99,48 @@ public class Main{
         // step3: Kalan yigini yazdirma
         System.out.println("\n--- Kalan Iptal Yigini (Toplam: "+ cancellationStack.getSize()+ ")---");
         cancellationStack.printStack();
+    }
+    public static void runTask4(){
+        System.out.println("==========================================");
+        System.out.println("TASK 4: INTEGRATED CINEMA MANAGEMENT SYSTEM ");
+        System.out.println("==========================================");
+        CinemaSystem cinema = new CinemaSystem();
+        long baseTime = System.currentTimeMillis();
+
+        // step1: sisteme 10 tane bilet ekleme
+        cinema.addTicket(new Ticket(401, "Nilsu Yıldız", "Dune", "B04" , "18:00"));
+        cinema.addTicket(new Ticket(402, "Esma Gül Doğan", "Demon Slayer", "A01" , "14:00"));
+        cinema.addTicket(new Ticket(403, "Samet Durgun", "Demon Slayer", "A02" , "14:00"));
+        cinema.addTicket(new Ticket(404, "Ilke Deniz Karakas", "Jujutsu Kaisen", "B05" , "12:30"));
+        cinema.addTicket(new Ticket(405, "Belinay Doğan", "Interstellar", "C08" , "15:45"));
+        cinema.addTicket(new Ticket(406, "Hilal Yelekçi", "Dune", "D03" , "19:30"));
+        cinema.addTicket(new Ticket(407, "Sueda Uluca", "Oppenheimer", "C04" , "13:00"));
+        cinema.addTicket(new Ticket(408, "Miraç Fırat", "The Batman", "A07" , "12:00"));
+        cinema.addTicket(new Ticket(409, "Efe Şan", "Inception", "C03" , "17:30"));
+        cinema.addTicket(new Ticket(410, "Lidya Pınar", "Interstellar", "E05" , "21:00"));
+
+        // step2: kuyruga 5 tane koltuk bekleme talebi ekleme
+        cinema.addSeatRequest(new SeatRequest(601, "Demon Slayer", baseTime+1000));
+        cinema.addSeatRequest(new SeatRequest(602, "Dune", baseTime+2000));
+        cinema.addSeatRequest(new SeatRequest(603, "Inception", baseTime+3000));
+        cinema.addSeatRequest(new SeatRequest(604, "Interstellar", baseTime+4000));
+        cinema.addSeatRequest(new SeatRequest(605, "Jujutsu Kaisen", baseTime+5000));
+
+        // step3: 2 tane iptal kaydi ekleme
+        System.out.println("\n--- Iptal islemleri ---");
+        cinema.addCancellationRecord(new CancellationRecord(401,"Nilsu Yıldız", baseTime + 6000));
+        cinema.addCancellationRecord(new CancellationRecord(407, "Sueda Uluca", baseTime + 7000));
+
+        // step4: bekleme kuyrugundan 4 kisiyi isleme alma
+        System.out.println("\n--- Bekleme kuyrugundan 4 musteri isleniyor ---");
+        for (int i =0; i<4; i++){
+            cinema.proccessWaitingCustomer();
+        }
+
+        //step5: sistemin son durumunu yazdirma
+        cinema.printSystemState();
+
+        //step6: kalan aktif biletleri seans saatine (showTime) gore siralayip yazdirma
+        cinema.sortAndPrintTicketByShowTime();
     }
 }
