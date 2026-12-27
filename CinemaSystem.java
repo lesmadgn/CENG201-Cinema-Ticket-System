@@ -120,4 +120,41 @@ public class CinemaSystem {
         }
 
     }
+    // YARATICILIK 1: film adina gore biletleri filtreler
+    public void searchTicketsByMovie(String movieName){
+        Ticket[] tickets = ticketList.toArray();
+        int matchCount =0;
+
+        System.out.println(("\n--- '" + movieName + "' FILMI ICIN AKTIF BILETLER ---"));
+        for (int i = 0; i< tickets.length; i++){
+            if (tickets[i].getMovieName().equalsIgnoreCase(movieName)){
+                System.out.println(tickets[i]);
+                matchCount++;
+            }
+        }
+        if (matchCount == 0){
+            System.out.println("Bu film icin aktif bilet bulunamadi.");
+        } else {
+            System.out.println("Toplam bulunan bilet: " + matchCount);
+        }
+    }
+    // YARATICILIK 2: sistemin anlik ozet istatistik panelini (dashboard) yazdirir
+    public void printStatistics(){
+        Ticket[] activeTickets = ticketList.toArray();
+        CancellationRecord lastCancelled = cancellationStack.peek();
+
+        System.out.println("\n==========================================");
+        System.out.println("       CINEMA SYSTEM DASHBOARD  ");
+        System.out.println("==========================================");
+        System.out.println("Aktif Bilet Sayisi      : " + activeTickets.length);
+        System.out.println("Bekleme kuyrugu Sayisi  : " + seatQueue.size());
+        System.out.println("Iptal Edilen Biletler   : " + cancellationStack.getSize());
+
+        if (lastCancelled != null){
+            System.out.println("Son Iptal Kaydi (peek)  : Ticket #" + lastCancelled.getTicketId() + " (" + lastCancelled.getCustomerName() + ")");
+        } else {
+            System.out.println("Son Iptal Kaydi (peek)  : Yok ");
+        }
+        System.out.println("==========================================");
+    }
 }

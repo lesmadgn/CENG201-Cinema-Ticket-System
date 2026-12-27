@@ -1,14 +1,26 @@
 import org.w3c.dom.ls.LSOutput;
+import java.util.Scanner;
 
 public class Main{
     public static void main (String[] args){
         runTask1();
         System.out.println();
         runTask2();
-        System.out.println();
         runTask3();
         System.out.println();
         runTask4();
+
+        // interaktif menu secenegi
+        Scanner scanner = new Scanner(System.in);
+        System.out.println("\nInteraktif Sinema Yonetim Menusunu Acmak Ister Misiniz? (E/H): ");
+        String answer = scanner.nextLine().trim();
+
+        if (answer.equalsIgnoreCase("E")){
+            runInteractiveMenu(scanner);
+        } else {
+            System.out.println("Program sonlandirildi.");
+        }
+        scanner.close();
     }
     public static void runTask1(){
         System.out.println("==========================================");
@@ -142,5 +154,108 @@ public class Main{
 
         //step6: kalan aktif biletleri seans saatine (showTime) gore siralayip yazdirma
         cinema.sortAndPrintTicketByShowTime();
+    }
+    // YARATICILIK: kullanicinin sistemi canli test edebilecegi interaktif konsol menusu
+    public static void runInteractiveMenu(Scanner scanner){
+        CinemaSystem liveCinema = new CinemaSystem();
+
+        // menu bos acilmasin diye 3 ornek biletle baslatiyoruz
+        liveCinema.addTicket(new Ticket(801, "Esma Gül Doğan", "Demon Slayer", "A01", "18:30"));
+        liveCinema.addTicket(new Ticket(802, "Samet Durgun", "The Batman", "B06", "14:00"));
+        liveCinema.addTicket(new Ticket(803, "Nilsu Yıldız", "Interstellar", "C12", "21:30"));
+        boolean running = true;
+        while (running){
+            System.out.println("\n========= CINEMA MANAGEMENT MENU =========");
+            System.out.println("1. Yeni Bilet Ekle (Linked List)");
+            System.out.println("2. Bekleme Kuyruguna Talep Ekle (Queue)");
+            System.out.println("3. Bilet Iptal Et (Stack + List)");
+            System.out.println("4. Bekleme Kuyrugundan Musteri Isle (FIFO)");
+            System.out.println("5. Biletleri Seans Saatine Gore Sirala (Merge Sort)");
+            System.out.println("6. Film Adina Gore Bilet Ara");
+            System.out.println("7. Sistem Istatistiklerini Goster (Dashboard)");
+            System.out.println("8. Tum Sistem Durumunu Yazdir");
+            System.out.println("0. Cikis");
+            System.out.print("Seciminiz: ");
+
+            int choice;
+            try {
+                //nextLine + parseInt kullanarak alt satir kaymasini ve harf giris hatasini onluyoruz
+                choice = Integer.parseInt(scanner.nextLine().trim());
+            } catch (NumberFormatException e){
+                System.out.println("Gecersiz giris! Lutfen 0-8 arasi bir sayi giriniz.");
+                continue;
+            }
+            switch (choice){
+                case 1:
+                    try {
+                        System.out.print("Bilet ID (sayi): ");
+                        int id = Integer.parseInt(scanner.nextLine().trim());
+                        System.out.print("Musteri Adi: ");
+                        String name = scanner.nextLine().trim();
+                        System.out.print("Film Adi: ");
+                        String movie = scanner.nextLine().trim();
+                        System.out.print("Koltuk No (orn. D05): ");
+                        String seat = scanner.nextLine().trim();
+                        System.out.print("Seans Saati (HH:mm, orn. 16:30): ");
+                        String time = scanner.nextLine().trim();
+
+                        liveCinema.addTicket(new Ticket(id,name,movie,seat,time));
+                        System.out.println("Bilet basariyla eklendi.");
+                    } catch (NumberFormatException e){
+                        System.out.println("Hata: bilet ID sadece sayi olmalidir.");
+                    }
+                    break;
+                case 2:
+                    try{
+                        System.out.print("Musteri ID (sayi): ");
+                        int customerId = Integer.parseInt(scanner.nextLine().trim());
+                        System.out.print("Talep Edilen Film Adi: ");
+                        String reqMovie = scanner.nextLine().trim();
+
+                        liveCinema.addSeatRequest(new SeatRequest(customerId, reqMovie, System.currentTimeMillis()));
+                        System.out.println("Talep bekleme kuyruguna eklendi.");
+                    } catch (NumberFormatException e) {
+                        System.out.println("Hata: Musteri ID sadece sayi olmalidir.");
+                    }
+                    break;
+                case 3:
+                    try {
+                        System.out.println("Iptal edilecek bilet ID: ");
+                        int cancelId = Integer.parseInt(scanner.nextLine().trim());
+                        System.out.println("Musteri adi: ");
+                        String cancelName = scanner.nextLine().trim();
+                        liveCinema.addCancellationRecord(
+                                new CancellationRecord(cancelId, cancelName, System.currentTimeMillis()));
+                    }catch(NumberFormatException e){
+                        System.out.println("Hata: bilet ID sadece sayi olmalidir.");
+                    }
+                    break;
+                case 4:
+                    liveCinema.proccessWaitingCustomer();
+                    break;
+                case 5:
+                    liveCinema.sortAndPrintTicketByShowTime();
+                    break;
+                case 6:
+                    System.out.println("Aranacak film adi: ");
+                    String searchMovie = scanner.nextLine().trim();
+                    liveCinema.searchTicketsByMovie(searchMovie);
+                    break;
+                case 7:
+                    liveCinema.printStatistics();
+                    break;
+                case 8:
+                    liveCinema.printSystemState();
+                    break;
+                case 0:
+                    running = false;
+                    System.out.println("Menuden cikiliyor. Iyi seyirler!");
+                    break;
+                default:
+                    System.out.println("Lutfen 0-8 arasinda bir secenek giriniz.");
+            }
+
+        }
+
     }
 }
