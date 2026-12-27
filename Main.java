@@ -1,4 +1,7 @@
-import org.w3c.dom.ls.LSOutput;
+/*
+  Name       : Esma Gül Doğan
+  Student ID : 240444002
+ */
 import java.util.Scanner;
 
 public class Main{
