@@ -92,7 +92,7 @@ public class CinemaSystem {
         int j = 0;
         int k = left;
 
-        // Kucuk olan seans saatini ana diziye sirayla yerlestir
+        // kucuk olan seans saatini ana diziye sirayla yerlestir
         while (i < n1 && j < n2) {
             // compareTo <= 0 kullanimi ayni saatteki biletlerin sirasini korur (stable sort)
             if (leftArr[i].getShowTime().compareTo(rightArr[j].getShowTime()) <= 0) {
@@ -105,14 +105,14 @@ public class CinemaSystem {
             k++;
         }
 
-        // Sol dizide kalan eleman varsa ekle
+        // sol dizide kalan eleman varsa ekle
         while (i < n1) {
             arr[k] = leftArr[i];
             i++;
             k++;
         }
 
-        // Sag dizide kalan eleman varsa ekle
+        // sag dizide kalan eleman varsa ekle
         while (j < n2) {
             arr[k] = rightArr[j];
             j++;
